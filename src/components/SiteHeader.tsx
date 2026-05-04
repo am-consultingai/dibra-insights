@@ -51,8 +51,8 @@ export function SiteHeader() {
                 key={drive.drive}
                 to={`/article/${drive.drive}`}
                 className={({ isActive }) => cn(
-                  "font-mono text-[10px] tracking-[0.1em] transition-colors flex items-center gap-1.5 uppercase",
-                  isActive ? "text-primary" : "text-muted-foreground hover:text-primary"
+                  "font-mono text-xs tracking-[0.12em] font-medium transition-colors flex items-center gap-1.5 uppercase",
+                  isActive ? "text-primary" : "text-foreground/70 hover:text-primary"
                 )}
               >
                 {i18n.language === 'en' ? 'ARTICLE' : 'מאמר'} {driveNum}
@@ -67,33 +67,35 @@ export function SiteHeader() {
         <div className="hidden md:flex items-center gap-6">
           <button
             onClick={toggleLanguage}
-            className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-muted-foreground hover:text-primary transition-colors"
+            className="flex items-center gap-1.5 text-xs font-mono font-medium tracking-[0.12em] uppercase text-foreground/70 hover:text-primary transition-colors"
             aria-label="Toggle language"
           >
             <Globe size={12} />
             {i18n.language === 'he' ? 'English' : 'עברית'}
           </button>
-          
+
           <a
-            href="mailto:hello@example.com?subject=Booking a meeting"
-            className="text-[11px] font-mono tracking-[0.08em] uppercase hover:text-primary/70 transition-colors"
+            href="mailto:office@amconsultingai.com?subject=Booking a meeting"
+            className="text-xs font-mono font-medium tracking-[0.1em] uppercase text-foreground hover:text-primary/70 transition-colors"
           >
             {t('header.bookMeeting')}
           </a>
         </div>
 
         {/* Mobile Toggle */}
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex md:hidden items-center gap-1 -me-2">
           <button
             onClick={toggleLanguage}
-            className="p-2 text-muted-foreground"
+            className="w-11 h-11 inline-flex items-center justify-center text-foreground/70 active:text-primary"
             aria-label="Toggle language"
           >
             <Globe size={18} />
           </button>
-          <button 
-            className="p-2"
+          <button
+            className="w-11 h-11 inline-flex items-center justify-center"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -107,9 +109,9 @@ export function SiteHeader() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute top-16 left-0 right-0 bg-background border-b border-border px-6 py-10 md:hidden"
+            className="absolute top-16 left-0 right-0 bg-background border-b border-border px-2 py-4 md:hidden shadow-[0_10px_30px_-15px_rgba(0,0,0,0.2)]"
           >
-            <nav className="flex flex-col gap-6">
+            <nav className="flex flex-col">
               {drives.map((drive) => {
                 const driveNum = drive.drive.toString().padStart(2, '0');
                 return (
@@ -117,21 +119,23 @@ export function SiteHeader() {
                     key={drive.drive}
                     to={`/article/${drive.drive}`}
                     className={({ isActive }) => cn(
-                      "font-mono text-xs tracking-[0.1em] flex items-center gap-2 uppercase",
-                      isActive ? "text-primary" : "text-muted-foreground"
+                      "font-mono text-xs tracking-[0.12em] flex items-center gap-3 uppercase px-4 py-3 rounded-md min-h-[44px]",
+                      isActive ? "text-primary bg-accent/40" : "text-foreground/80 active:bg-accent/30"
                     )}
                   >
-                    {i18n.language === 'en' ? 'ARTICLE' : 'מאמר'} {driveNum}
-                    <span className="font-sans normal-case text-sm">
+                    <span className="font-medium">
+                      {i18n.language === 'en' ? 'ARTICLE' : 'מאמר'} {driveNum}
+                    </span>
+                    <span className="font-sans normal-case text-sm tracking-normal text-foreground/70 truncate">
                       {drive.title}
                     </span>
                   </NavLink>
                 );
               })}
-              <div className="h-[1px] bg-border my-2" />
+              <div className="h-[1px] bg-border my-2 mx-4" />
               <a
-                href="mailto:hello@example.com?subject=Booking a meeting"
-                className="font-mono text-xs tracking-[0.1em] uppercase"
+                href="mailto:office@amconsultingai.com?subject=Booking a meeting"
+                className="font-mono text-xs font-medium tracking-[0.12em] uppercase px-4 py-3 rounded-md min-h-[44px] flex items-center active:bg-accent/30"
               >
                 {t('header.bookMeeting')}
               </a>

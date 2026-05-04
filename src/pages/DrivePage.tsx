@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { getDriveContent, getAllDrivesMeta } from '@/src/lib/content';
 import { ReadingProgress } from '@/src/components/ReadingProgress';
-import { EmailCapture } from '@/src/components/EmailCapture';
 import { CtaBand } from '@/src/components/CtaBand';
 import { StatusPill } from '@/src/components/StatusPill';
 import { DriveCard } from '@/src/components/DriveCard';
@@ -38,22 +37,22 @@ export function DrivePage() {
 
       <article className="px-6 sm:px-10 py-12 md:py-24">
         <div className="max-w-[72ch] mx-auto space-y-10">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase hover:text-primary transition-colors"
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.16em] text-foreground/70 uppercase hover:text-primary transition-colors"
           >
-            {i18n.language === 'en' ? <ArrowLeft size={10} /> : <ArrowRight size={10} />}
+            {i18n.language === 'en' ? <ArrowLeft size={12} /> : <ArrowRight size={12} />}
             {t('article.back')}
           </Link>
 
           <header className="space-y-6">
-            <span className="block font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="block font-mono text-xs font-medium tracking-[0.12em] text-foreground/70 uppercase">
               {i18n.language === 'en' ? 'ARTICLE' : 'מאמר'} 0{drive.drive} · {drive.title.split('—')[1]?.trim().toUpperCase() || (i18n.language === 'en' ? 'ANNOUNCEMENT' : 'הכרזה')}
             </span>
             <h1 className="font-serif text-[2.25rem] md:text-[3rem] font-bold tracking-tight leading-[1.1]">
               {drive.title}
             </h1>
-            <div className="flex items-center gap-3 font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase pt-2">
+            <div className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.12em] text-foreground/70 uppercase pt-2">
               <span>{isPublished ? drive.publishedAt : t('article.statusComingSoon')}</span>
               <span>·</span>
               <span>{isPublished ? `${drive.readingMinutes} ${t('article.readingTime')}` : t('article.expectedTuesday')}</span>
@@ -89,10 +88,10 @@ export function DrivePage() {
 
               {nextDrive && (
                 <div className="pt-12 space-y-6">
-                  <h4 className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+                  <h4 className="font-mono text-xs font-medium tracking-[0.12em] text-foreground/70 uppercase">
                     {t('article.nextInSeries')}
                   </h4>
-                  <div className={cn(nextDrive.status === 'coming_soon' && "opacity-60")}>
+                  <div className={cn(nextDrive.status === 'coming_soon' && "opacity-80")}>
                     <DriveCard drive={nextDrive} />
                   </div>
                 </div>
@@ -100,27 +99,35 @@ export function DrivePage() {
             </div>
           ) : (
             <div className="space-y-16 py-12">
-              <p className="text-xl md:text-2xl leading-relaxed text-muted-foreground font-light">
+              <p className="text-xl md:text-2xl leading-relaxed text-foreground/80 font-light">
                 {drive.dek}
               </p>
-              
-              <div className="p-10 border border-border rounded-lg bg-accent/30 space-y-8">
-                <h3 className="font-serif text-2xl">{t('article.getNotifiedTitle')}</h3>
-                <EmailCapture />
+
+              <div className="p-10 border border-border rounded-lg bg-accent/30 space-y-5">
+                <h3 className="font-serif text-2xl font-bold">{t('article.getNotifiedTitle')}</h3>
+                <p className="text-foreground/80 leading-relaxed">
+                  {t('home.contactBody')}
+                </p>
+                <a
+                  href="mailto:office@amconsultingai.com"
+                  className="inline-flex items-center justify-center h-12 px-8 rounded-lg bg-primary text-primary-foreground font-medium transition-transform active:scale-95"
+                >
+                  {t('home.contactCta')}
+                </a>
               </div>
 
               <div className="space-y-8">
-                <h4 className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+                <h4 className="font-mono text-xs font-medium tracking-[0.12em] text-foreground/70 uppercase">
                   {t('article.readAlreadyPublished')}
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {allDrives.filter(d => d.status === 'published' && d.drive !== driveNum).map(d => (
-                    <Link 
+                    <Link
                       key={d.drive}
                       to={`/article/${d.drive}`}
                       className="p-6 border border-border rounded-lg hover:border-primary/20 hover:bg-accent/10 transition-all space-y-2"
                     >
-                      <span className="font-mono text-[10px] text-muted-foreground tracking-widest uppercase">
+                      <span className="font-mono text-xs font-medium text-foreground/70 tracking-[0.12em] uppercase">
                         {i18n.language === 'en' ? 'ARTICLE' : 'מאמר'} 0{d.drive}
                       </span>
                       <h5 className="font-serif text-lg leading-tight">{d.title}</h5>

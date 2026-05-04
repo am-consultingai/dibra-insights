@@ -17,8 +17,8 @@ export function CtaBand({ className }: { className?: string }) {
             {t('cta.sub')}
           </p>
           <div className="pt-4">
-            <a 
-              href="mailto:hello@example.com?subject=Booking a meeting" 
+            <a
+              href="mailto:office@amconsultingai.com?subject=Booking a meeting"
               className="inline-flex items-center justify-center h-12 px-8 rounded-lg bg-primary text-primary-foreground font-medium transition-transform active:scale-95"
             >
               {t('cta.button')}

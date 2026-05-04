@@ -31,7 +31,7 @@ export function LogoLockup({ className }: { className?: string }) {
     <Link to="/" className={`flex items-center gap-2 group ${className}`}>
       <DibraLogo />
       <div className="h-5 w-[1px] bg-border mx-1" />
-      <span className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase pt-0.5">
+      <span className="font-mono text-xs font-medium tracking-[0.12em] text-foreground/70 uppercase pt-0.5">
         {t('header.insights')}
       </span>
     </Link>
