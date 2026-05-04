@@ -115,14 +115,14 @@ export function Home() {
               </p>
               <div className="pt-1">
                 <a
-                  href="https://www.dibra.one"
+                  href="https://dibra.one/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-primary hover:underline underline-offset-4"
                 >
                   <span>{t('home.aboutVisit')}</span>
                   <span aria-hidden>{arrow}</span>
-                  <span className="font-mono text-xs text-foreground/60">www.dibra.one</span>
+                  <span className="font-mono text-xs text-foreground/60">dibra.one</span>
                 </a>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function Home() {
             <div className="lg:col-span-7 space-y-8 md:space-y-10">
               {/* Live app preview placeholder — drop a screenshot or short loop here */}
               <a
-                href="https://www.dibra.one"
+                href="https://dibra.one/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('home.previewCaption')}
@@ -138,7 +138,7 @@ export function Home() {
               >
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6">
                   <span className="font-mono text-[10px] tracking-[0.18em] text-foreground/50 uppercase">
-                    {t('home.previewLabel')} · www.dibra.one
+                    {t('home.previewLabel')} · dibra.one
                   </span>
                   <span className="font-serif text-xl md:text-2xl text-foreground/70">
                     {t('home.previewCaption')}

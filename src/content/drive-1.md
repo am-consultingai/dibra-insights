@@ -97,7 +97,7 @@ better UI results than Claude — and Cursor paired with Claude Code for the
 development phase, with Cursor managing file navigation across the codebase
 and Claude Code handling generation.
 
-That is the surface. In Drive 2, we go deeper. The actual build was run by
+That is the surface. In Article 2, we go deeper. The actual build was run by
 an AI agent team — not a single model, but a coordinated system of agents
 each with a defined role. We will show how that team was structured, why it
 behaves differently from off-the-shelf tools, and what the engineer's real

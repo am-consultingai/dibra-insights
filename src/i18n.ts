@@ -154,12 +154,17 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'he', // Make Hebrew default as requested
+    fallbackLng: 'he',
+    supportedLngs: ['he', 'en'],
+    nonExplicitSupportedLngs: false,
+    load: 'languageOnly',
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      // Only honour an explicit prior choice (set via the language toggle).
+      // Ignore the browser locale so Hebrew is always the default for new visitors.
+      order: ['localStorage'],
       caches: ['localStorage'],
     }
   });
